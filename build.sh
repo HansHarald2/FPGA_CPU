@@ -47,7 +47,8 @@ case "${1:-help}" in
     ghdl -e $GHDL_STD --workdir="$BUILD" -o "$BUILD/$TB" "$TB"
     # laufen lassen (das bei -e gebaute Programm) und alle Signale als VCD mitschreiben.
     # --ieee-asserts=disable-at-0: harmlose Warnungen bei Zeit 0 (Signale noch 'U') ausblenden
-    "./$BUILD/$TB" --vcd="$BUILD/$TB.vcd" --stop-time=10ms --ieee-asserts=disable-at-0
+    # --vcd-4states: nur 0/1/x/z in die VCD schreiben ("U" verwirrt WaveTrace -> "xx")
+    "./$BUILD/$TB" --vcd="$BUILD/$TB.vcd" --vcd-4states --stop-time=10ms --ieee-asserts=disable-at-0
     # Wellenform direkt in VS Code öffnen (Extension WaveTrace zeigt .vcd an)
     if command -v code >/dev/null; then
         code -r "$BUILD/$TB.vcd"
